@@ -1,109 +1,403 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#00f7ff">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FuturePlay – Games Hub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<title>Haptic Music</title>
 
-  <!-- PWA -->
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#00f7ff">
-
-  <!-- Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
-
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Orbitron', sans-serif;
-      background: radial-gradient(circle at top, #101a3d, #0a0f1f);
-      color: #eafcff;
-      text-align: center;
-    }
-
-    header {
-      padding: 20px;
-      font-size: 1.8rem;
-      text-shadow: 0 0 10px #00f7ff;
-    }
-
-    .games {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      padding: 20px;
-    }
-
-    .card {
-      background: rgba(255,255,255,0.08);
-      padding: 20px;
-      border-radius: 20px;
-      border: 1px solid rgba(255,255,255,0.15);
-      transition: 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 0 20px #00f7ff;
-    }
-
-    button {
-      padding: 10px 18px;
-      border-radius: 20px;
-      border: none;
-      background: #00f7ff;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    footer {
-      padding: 15px;
-      font-size: 0.9rem;
-      opacity: 0.7;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#08090d;
+ --card:#171923;
+ --card2:#222532;
+ --text:#fff;
+ --muted:#9297a6;
+ --blue:#3988ff;
+ --purple:#a477ff;
+ --green:#30d98a;
+}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+}
+.app{max-width:460px;margin:auto;padding:25px 19px 50px}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:13px;font-weight:800;letter-spacing:1.4px}
+.dot{color:var(--green)}
+.theme{
+ background:var(--card);color:white;border:0;
+ border-radius:50%;width:42px;height:42px;font-size:19px
+}
+h1{font-size:36px;letter-spacing:-1.5px;margin:30px 0 5px}
+.subtitle{color:var(--muted);font-size:14px}
+.card{
+ background:var(--card);border:1px solid #292d39;
+ border-radius:23px;padding:18px;margin-top:19px
+}
+.label{
+ font-size:11px;font-weight:800;letter-spacing:1.5px;
+ color:var(--muted);margin-bottom:15px
+}
+input{
+ width:100%;padding:15px;border:1px solid #353948;
+ border-radius:13px;background:var(--card2);
+ color:white;font-size:14px;outline:none
+}
+button{font-family:inherit;cursor:pointer}
+.btn{
+ width:100%;padding:15px;border:0;border-radius:15px;
+ margin-top:11px;font-size:15px;font-weight:750
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:var(--card2);color:white}
+.danger{background:#47202a;color:#ff7a89}
+.player{
+ width:100%;aspect-ratio:16/9;
+ border-radius:14px;background:#000;overflow:hidden;margin-top:15px
+}
+.player iframe{width:100%;height:100%;border:0}
+.music-art{
+ height:165px;width:165px;margin:5px auto 20px;
+ border-radius:28px;
+ display:grid;place-items:center;font-size:65px;
+ background:linear-gradient(140deg,#3988ff,#a477ff);
+ box-shadow:0 15px 50px #7555ff40;
+}
+.center{text-align:center}
+.track{font-size:20px;font-weight:750}
+.state{font-size:13px;color:var(--muted);margin-top:7px}
+.visual{
+ display:flex;height:65px;align-items:center;
+ justify-content:center;gap:5px;margin-top:15px
+}
+.bar{
+ width:5px;height:10px;border-radius:10px;
+ background:linear-gradient(var(--blue),var(--purple))
+}
+.visual.active .bar{animation:wave .45s infinite alternate}
+.bar:nth-child(2n){animation-delay:.15s}
+.bar:nth-child(3n){animation-delay:.3s}
+@keyframes wave{to{height:55px}}
+.status{
+ display:inline-flex;align-items:center;gap:7px;
+ color:var(--muted);font-size:12px
+}
+.light{
+ width:8px;height:8px;background:#777;border-radius:50%
+}
+.light.on{background:var(--green);box-shadow:0 0 10px var(--green)}
+.row{
+ display:flex;justify-content:space-between;
+ align-items:center;font-size:14px;margin:20px 0 12px
+}
+.value{color:#69a7ff;font-weight:700}
+input[type=range]{padding:0;accent-color:var(--blue);height:5px}
+select{
+ background:var(--card2);color:white;padding:13px;
+ border:0;border-radius:12px;width:100%;font-size:14px
+}
+.note{font-size:12px;line-height:1.7;color:var(--muted)}
+.footer{text-align:center;font-size:11px;color:#656b79;margin-top:30px}
+</style>
 </head>
 
 <body>
-  <header>🎮 FuturePlay – Mini Games</header>
+<div class="app">
 
-  <div class="games">
-    <div class="card">
-      <h2>Puzzle Game</h2>
-      <p>Logic-based number puzzle.</p>
-      <button onclick="alert('Puzzle game coming soon')">Play</button>
-    </div>
+<header>
+ <div class="brand">◉ HAPTIC MUSIC <span class="dot">●</span></div>
+ <button class="theme" onclick="theme()">☾</button>
+</header>
 
-    <div class="card">
-      <h2>Snake Game</h2>
-      <p>Classic snake with neon style.</p>
-      <button onclick="alert('Snake game coming soon')">Play</button>
-    </div>
+<h1>Feel the beat.</h1>
+<div class="subtitle">Music becomes vibration.</div>
 
-    <div class="card">
-      <h2>Ludo</h2>
-      <p>Board game UI demo.</p>
-      <button onclick="alert('Ludo coming soon')">Play</button>
-    </div>
-  </div>
+<!-- YOUTUBE -->
+<div class="card">
+ <div class="label">YOUTUBE PLAYER</div>
+ <input id="url" placeholder="Paste YouTube video URL">
+ <button class="btn primary" onclick="loadVideo()">Load Music</button>
+ <div class="player"><div id="ytplayer"></div></div>
+ <p class="note">Play the music through your phone speaker.</p>
+</div>
 
-  <footer>© 2026 FuturePlay</footer>
+<!-- MUSIC DISPLAY -->
+<div class="card center">
+ <div class="music-art">♫</div>
+ <div class="track">Music Haptics</div>
+ <div class="state" id="state">Waiting for music</div>
 
-  <!-- Service Worker -->
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js");
-    }
-  </script>
-<footer>        <div class="footer-container">
-            <span class="copyright">© 27/7 News</span>
-            <div class="footer-links">
-                <a href="about.html">Terms</a>
-                <a href="privacy.html" >Privacy</a>
-                <a href="contact.html">Contact</a>
-            </div>
-</footer>
+ <div class="visual" id="visual">
+  <div class="bar"></div><div class="bar"></div>
+  <div class="bar"></div><div class="bar"></div>
+  <div class="bar"></div><div class="bar"></div>
+  <div class="bar"></div><div class="bar"></div>
+  <div class="bar"></div><div class="bar"></div>
+  <div class="bar"></div><div class="bar"></div>
+ </div>
+
+ <div class="status">
+  <span class="light" id="light"></span>
+  <span id="micstatus">Microphone disconnected</span>
+ </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="card">
+ <div class="label">VIBRATION SETTINGS</div>
+
+ <div class="row">
+  <b>Vibration preset</b>
+ </div>
+ <select id="preset">
+  <option value="60">Gentle</option>
+  <option value="110" selected>Balanced</option>
+  <option value="180">Strong</option>
+ </select>
+
+ <div class="row">
+  <b>Beat sensitivity</b>
+  <span class="value" id="sensval">65%</span>
+ </div>
+ <input id="sensitivity" type="range" min="20" max="95" value="65">
+
+ <div class="row">
+  <b>Pulse duration</b>
+  <span class="value" id="durval">100 ms</span>
+ </div>
+ <input id="duration" type="range" min="30" max="250" step="10" value="100">
+
+ <div class="row">
+  <b>Beat count</b>
+  <span class="value" id="beats">0</span>
+ </div>
+</div>
+
+<!-- CONTROLS -->
+<button class="btn primary" onclick="start()">▶ START MUSIC SYNC</button>
+<button class="btn secondary" onclick="test()">📳 TEST VIBRATION</button>
+<button class="btn danger" onclick="stop()">■ STOP</button>
+
+<div class="card">
+ <div class="label">HOW TO USE</div>
+ <p class="note">
+ 1. Load a YouTube song.<br>
+ 2. Play it using the YouTube player.<br>
+ 3. Tap Start Music Sync.<br>
+ 4. Allow microphone access.<br>
+ 5. Keep the phone speaker audible.<br><br>
+ The microphone detects beats in the surrounding audio.
+ YouTube audio is not directly extracted.
+ </p>
+</div>
+
+<div class="footer">HAPTIC MUSIC · VERSION 2.0<br>Made for Android Chrome</div>
+</div>
+
+<script>
+let yt=null;
+let ytReady=false;
+let audio=null;
+let analyser=null;
+let stream=null;
+let data=null;
+let active=false;
+let raf=0;
+let lastBeat=0;
+let history=[];
+let beatCount=0;
+let previousEnergy=0;
+let lastPulse=0;
+
+function theme(){
+ document.body.classList.toggle("dark");
+ document.querySelector(".theme").textContent=
+ document.body.classList.contains("dark")?"☀":"☾";
+}
+
+function videoID(input){
+ try{
+  let u=new URL(input);
+  let id=null;
+  if(u.hostname==="youtu.be")id=u.pathname.slice(1);
+  else if(u.searchParams.get("v"))id=u.searchParams.get("v");
+  else if(u.pathname.includes("/embed/"))id=u.pathname.split("/embed/")[1];
+  else if(u.pathname.includes("/shorts/"))id=u.pathname.split("/shorts/")[1];
+  return id&&id.slice(0,11);
+ }catch(e){return null}
+}
+
+function loadVideo(){
+ let id=videoID(document.getElementById("url").value);
+ if(!id||!/^[\w-]{11}$/.test(id)){
+  setState("Invalid YouTube link");return;
+ }
+ if(!window.YT||!YT.Player){
+  setState("YouTube player loading. Try again shortly.");return;
+ }
+ if(yt){yt.destroy();yt=null;}
+ document.getElementById("ytplayer").innerHTML="";
+ yt=new YT.Player("ytplayer",{
+  width:"100%",height:"100%",videoId:id,
+  playerVars:{playsinline:1,controls:1},
+  events:{
+   onReady:()=>{ytReady=true;setState("Music ready. Press play.");},
+   onStateChange:e=>{
+    if(e.data===1)setState("Music playing");
+    if(e.data===2)setState("Music paused");
+    if(e.data===0)setState("Music ended");
+   }
+  }
+ });
+}
+
+function setState(s){
+ document.getElementById("state").textContent=s;
+}
+
+async function start(){
+ if(!navigator.vibrate){
+  setState("Vibration not supported by this browser");return;
+ }
+ if(!navigator.mediaDevices?.getUserMedia){
+  setState("Microphone needs HTTPS and browser support");return;
+ }
+
+ stop();
+ try{
+  setState("Requesting microphone permission...");
+  stream=await navigator.mediaDevices.getUserMedia({
+   audio:{
+    echoCancellation:false,
+    noiseSuppression:false,
+    autoGainControl:false
+   }
+  });
+
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+  await audio.resume();
+  analyser=audio.createAnalyser();
+  analyser.fftSize=2048;
+  analyser.smoothingTimeConstant=.35;
+
+  let source=audio.createMediaStreamSource(stream);
+  source.connect(analyser);
+
+  data=new Uint8Array(analyser.frequencyBinCount);
+  history=[];
+  previousEnergy=0;
+  lastBeat=0;
+  beatCount=0;
+  active=true;
+
+  document.getElementById("light").classList.add("on");
+  document.getElementById("micstatus").textContent="Listening to music";
+  document.getElementById("visual").classList.add("active");
+  document.getElementById("beats").textContent="0";
+  setState("Listening for music beats...");
+  detect();
+ }catch(e){
+  stop();
+  setState("Microphone permission failed");
+  document.getElementById("micstatus").textContent=
+   "Allow microphone permission in Chrome";
+ }
+}
+
+function detect(){
+ if(!active||!analyser)return;
+ analyser.getByteFrequencyData(data);
+
+ // Analyze bass frequency bins only.
+ let energy=0;
+ let count=0;
+ for(let i=2;i<20;i++){
+  energy+=data[i];
+  count++;
+ }
+ energy/=count;
+
+ history.push(energy);
+ if(history.length>40)history.shift();
+
+ let avg=history.reduce((a,b)=>a+b,0)/history.length;
+ let sensitivity=Number(document.getElementById("sensitivity").value)/100;
+ let threshold=avg*(1.1+(1-sensitivity)*1.5);
+ let now=performance.now();
+
+ // Detect an energy rise above the recent average.
+ if(history.length>=8 && energy>threshold &&
+    energy>previousEnergy*1.05 && energy>12 &&
+    now-lastBeat>200){
+  lastBeat=now;
+  beat();
+ }
+ previousEnergy=energy;
+ raf=requestAnimationFrame(detect);
+}
+
+function beat(){
+ if(!active)return;
+ let duration=Number(document.getElementById("duration").value);
+ let power=Number(document.getElementById("preset").value);
+ let pulse=Math.min(duration,power);
+
+ navigator.vibrate(pulse);
+ beatCount++;
+ document.getElementById("beats").textContent=beatCount;
+ document.getElementById("visual").classList.add("active");
+
+ // Restore visual state without stopping the detector.
+ lastPulse=performance.now();
+}
+
+async function test(){
+ if(!navigator.vibrate){
+  setState("Vibration unsupported");return;
+ }
+ navigator.vibrate([120,100,120]);
+ setState("Testing vibration motor");
+}
+
+function stop(){
+ active=false;
+ cancelAnimationFrame(raf);
+ raf=0;
+
+ if(navigator.vibrate)navigator.vibrate(0);
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+ }
+ if(audio){
+  audio.close().catch(()=>{});
+  audio=null;
+ }
+ analyser=null;
+ data=null;
+
+ document.getElementById("light").classList.remove("on");
+ document.getElementById("micstatus").textContent="Microphone disconnected";
+ document.getElementById("visual").classList.remove("active");
+ setState("Music sync stopped");
+}
+
+document.getElementById("sensitivity").oninput=e=>{
+ document.getElementById("sensval").textContent=e.target.value+"%";
+};
+document.getElementById("duration").oninput=e=>{
+ document.getElementById("durval").textContent=e.target.value+" ms";
+};
+
+window.onYouTubeIframeAPIReady=()=>{};
+
+// Load official YouTube API
+let script=document.createElement("script");
+script.src="https://www.youtube.com/iframe_api";
+document.head.appendChild(script);
+</script>
 </body>
 </html>
